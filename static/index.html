@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Tutor</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:640px;margin:auto;padding:16px}input,button{font:inherit;padding:8px}#q{width:70%}#log div{margin:12px 0;white-space:pre-wrap}img{max-width:100%}</style>
+<h1>AI Tutor</h1>
+<p><input type="file" id="f" accept=".pdf"> <button id="up">Upload</button></p>
+<div id="log" aria-live="polite"></div>
+<input id="q" maxlength="500" placeholder="Ask about the chapter"> <button id="send" disabled>Send</button>
+<script>
+let topic;
+const $=id=>document.getElementById(id);
+const say=t=>{const d=document.createElement('div');d.textContent=t;$('log').append(d);return d};
+async function call(url,opts){const r=await fetch(url,opts),j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Request failed ('+r.status+')');return j}
+$('up').onclick=async()=>{if(!$('f').files[0])return;const body=new FormData();body.append('file',$('f').files[0]);
+ const m=say('Reading the PDF…');$('up').disabled=true;
+ try{topic=(await call('/upload',{method:'POST',body})).topicId;m.textContent='Ready. Ask a question.';$('send').disabled=false}
+ catch(e){m.textContent=e.message}$('up').disabled=false};
+$('send').onclick=async()=>{const question=$('q').value.trim();if(!question)return;say('You: '+question);
+ const m=say('Thinking…');$('send').disabled=true;
+ try{const r=await call('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topicId:topic,question})});
+  m.textContent=r.answer+(r.pages.length?'\nSources: pages '+r.pages.join(', '):'');
+  if(r.image){const i=new Image();i.src='/img/'+encodeURIComponent(r.image.file);i.alt=r.image.title;m.append(document.createElement('br'),i)}
+  $('q').value=''}catch(e){m.textContent=e.message}$('send').disabled=false};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!$('send').disabled)$('send').click()};
+</script>

@@ -1,0 +1,6 @@
+[
+ {"id":"compression","file":"CompressionAndRefraction.png","title":"Compression and rarefaction","keywords":["compression","rarefaction","longitudinal","wave"],"description":"A vibrating tuning fork creates regions of high and low pressure that travel as a sound wave."},
+ {"id":"reflection","file":"ReflectionOfSound.png","title":"Reflection of sound","keywords":["reflection","echo"],"description":"Sound bouncing off a surface."},
+ {"id":"bell","file":"SchoolBell.png","title":"School bell vibration","keywords":["bell","vibration"],"description":"A struck school bell vibrates and produces sound."},
+ {"id":"instruments","file":"MusicalInstruments.png","title":"Musical instruments","keywords":["sitar","flute","drum"],"description":"How different musical instruments vibrate to make sound."}
+]
