@@ -1,6 +1,7 @@
 [
- {"id":"compression","file":"CompressionAndRefraction.png","title":"Compression and rarefaction","keywords":["compression","rarefaction","longitudinal","wave"],"description":"A vibrating tuning fork creates regions of high and low pressure that travel as a sound wave."},
- {"id":"reflection","file":"ReflectionOfSound.png","title":"Reflection of sound","keywords":["reflection","echo"],"description":"Sound bouncing off a surface."},
- {"id":"bell","file":"SchoolBell.png","title":"School bell vibration","keywords":["bell","vibration"],"description":"A struck school bell vibrates and produces sound."},
- {"id":"instruments","file":"MusicalInstruments.png","title":"Musical instruments","keywords":["sitar","flute","drum"],"description":"How different musical instruments vibrate to make sound."}
+ {"id":"compression","file":"CompressionAndRefraction.png","title":"Compression and rarefaction","keywords":["compression","rarefaction","longitudinal","tuning","fork"],"description":"A vibrating tuning fork sends out a sound wave made of compressions and rarefactions."},
+ {"id":"instruments","file":"MusicalInstrumentsVibrationChart.png","title":"How musical instruments vibrate","keywords":["instruments","sitar","flute","drum","membrane"],"description":"A sitar makes sound with vibrating strings, a flute with vibrating air and a drum with a vibrating membrane."},
+ {"id":"reflection","file":"ReflectionOfSound.png","title":"Reflection of sound","keywords":["reflection","reflect","echo","incidence","plywood"],"description":"An experiment with two cardboard tubes and a hard board showing that sound reflects, with equal angles of incidence and reflection."},
+ {"id":"bell","file":"SchoolBellVibration.png","title":"School bell vibration","keywords":["school","bell","hammer"],"description":"A school bell struck by a hammer vibrates and produces sound waves."},
+ {"id":"rubberband","file":"VibrationOfRubberBand.png","title":"Vibrating rubber band","keywords":["rubber","band","pluck","plucked","stretched"],"description":"A stretched rubber band is plucked and vibrates back and forth, producing sound."}
 ]
